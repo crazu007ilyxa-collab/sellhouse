@@ -1,0 +1,6 @@
+# Sellhouse — продаж будинків
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sellhouse.com.ua/sitemap.xml

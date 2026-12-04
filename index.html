@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=5c882fe9-01c3-4743-a82e-93120f176bc6
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sellhouse — продаж будинків</title>
+<meta name="description" content="Sellhouse — продаж приватних будинків, котеджів і таунхаусів у Львові та Львівському районі. Документи перевіряємо до показу, супровід угоди під ключ.">
+
+<!-- ПІСЛЯ КУПІВЛІ ДОМЕНУ: заміни https://sellhouse.com.ua на свою адресу в трьох рядках нижче, а також у sitemap.xml і robots.txt -->
+<link rel="canonical" href="https://sellhouse.com.ua/">
+<meta property="og:url" content="https://sellhouse.com.ua/">
+<meta property="og:image" content="https://sellhouse.com.ua/og-image.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sellhouse">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Sellhouse — продаж будинків у Львові та області">
+<meta property="og:description" content="Документи перевіряємо до показу, а не після завдатку. Будинки, котеджі й таунхауси від $99 тис.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17644a">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317644a'/%3E%3Cpath d='M8 17l8-7 8 7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10.5 16.2V24h11v-7.8' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Sellhouse — глибокий зелений + холодний світлий фон, хайрлайни замість тіней, Literata/Golos Text */
+  :root{--bg:#d8e5db;--paper:#f6faf6;--surface:#c8dacd;--surface2:#bbd0c1;--ink:#111f18;--muted:#495b51;--brand:#17644a;--brand2:#0d4531;--line:#b2c6b9;--warn:#7a4f0c;--r:8px;--max:1180px;--g1:#e6f0e6;--g2:#cfe2d6}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d1511;--paper:#16211b;--surface:#1b2922;--surface2:#22332a;--ink:#e8eee9;--muted:#9aa9a0;--brand:#4fb286;--brand2:#8ad9b2;--line:#2d3f35;--warn:#d6a44a;--g1:#15271e;--g2:#101c16}}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{margin:0;color:var(--ink);font:400 17px/1.6 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(1200px 640px at 80% -6%,var(--g1) 0%,transparent 62%),radial-gradient(960px 540px at 2% 14%,var(--g2) 0%,transparent 58%),var(--bg);background-attachment:fixed}
+  h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.15;margin:0;letter-spacing:-.01em}
+  h1{font-size:clamp(34px,5.2vw,58px)}
+  h2{font-size:clamp(26px,3.4vw,38px)}
+  h3{font-size:19px}
+  p{margin:0}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  button,input,select{font:inherit;color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:4px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;z-index:100}
+  .skip:focus{left:8px;top:8px}
+  .hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .hdr .wrap{display:flex;align-items:center;gap:28px;height:68px}
+  .logo{display:flex;align-items:center;gap:9px;font-family:Literata,serif;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+  .logo svg{width:26px;height:26px;flex:none}
+  .nav{display:flex;gap:26px;margin-left:auto}
+  .nav a{text-decoration:none;color:var(--muted);font-size:15.5px;font-weight:500}
+  .nav a:hover{color:var(--ink)}
+  .hdr-cta{display:flex;align-items:center;gap:14px}
+  .tel{text-decoration:none;font-weight:600;font-size:15.5px;white-space:nowrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;border:1px solid var(--brand);padding:11px 18px;border-radius:var(--r);font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--brand2);border-color:var(--brand2)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--surface);border-color:var(--muted)}
+  @media (max-width:900px){.nav,.tel{display:none}.hdr .wrap{gap:16px}}
+</style>
+
+<a class="skip" href="#catalog">До каталогу</a>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 12 3l9 8.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 12.4V21h13v-8.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21v-5.3h4V21" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>
+      Sellhouse
+    </a>
+    <nav class="nav">
+      <a href="#catalog">Будинки</a>
+      <a href="#how">Як купити</a>
+      <a href="#about">Про нас</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="tel" href="tel:+380671234567">+38 067 123 45 67</a>
+      <a class="btn" href="#contact">Залишити заявку</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.75;mask-image:radial-gradient(120% 90% at 72% 40%,#000 25%,transparent 72%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:72px}
+  .hero p.lead{color:var(--muted);font-size:18.5px;margin:20px 0 0;max-width:46ch}
+  .search{margin-top:34px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px}
+  .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .fld span{font-size:12.5px;color:var(--muted);font-weight:500}
+  .fld select{appearance:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;font-size:15.5px;font-weight:500;width:100%}
+  .search .btn{align-self:end;height:44px;padding-inline:22px}
+  .facts{display:flex;gap:0;margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+  .fact{padding-right:30px;margin-right:30px;border-right:1px solid var(--line)}
+  .fact:last-child{border:0;margin:0;padding:0}
+  .fact b{display:block;font-family:Literata,serif;font-size:27px;font-weight:600}
+  .fact span{font-size:13.5px;color:var(--muted)}
+  @media (max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:48px}.hero-art{order:-1}}
+  @media (max-width:620px){.search{grid-template-columns:1fr}.search .btn{height:46px}.facts{flex-wrap:wrap;gap:18px 0}.fact{padding-right:20px;margin-right:20px}}
+</style>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Будинок, у який заїжджаєш без сюрпризів</h1>
+      <p class="lead">Перевіряємо документи до показу, а не після завдатку. Показуємо реальний стан будинку, рахуємо витрати на утримання і ведемо угоду до ключів у руках.</p>
+
+      <form class="search" id="quick">
+        <label class="fld"><span>Місто або район</span>
+          <select name="city" id="q-city"><option value="">Будь-де</option></select>
+        </label>
+        <label class="fld"><span>Бюджет до</span>
+          <select name="price" id="q-price">
+            <option value="">Без обмежень</option>
+            <option value="120000">$120 000</option>
+            <option value="150000">$150 000</option>
+            <option value="200000">$200 000</option>
+            <option value="250000">$250 000</option>
+            <option value="400000">$400 000</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Показати</button>
+      </form>
+
+      <div class="facts">
+        <div class="fact"><b>9</b><span>будинків у продажу</span></div>
+        <div class="fact"><b>$99–352 тис.</b><span>діапазон цін</span></div>
+        <div class="fact"><b>6 років</b><span>на ринку Львова</span></div>
+      </div>
+    </div>
+    <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .sec{padding:84px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+  .sec-head p{color:var(--muted);margin-top:10px;max-width:52ch}
+  .note{display:inline-block;font-size:13px;color:var(--warn);border:1px dashed currentColor;border-radius:6px;padding:5px 10px;margin-bottom:22px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:26px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14.5px;font-weight:500;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .bar select{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:500}
+  .bar .sp{margin-left:auto;font-size:14.5px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+  .card .art{background:var(--surface2);border-bottom:1px solid var(--line);position:relative;aspect-ratio:3/2;overflow:hidden}
+  .ph{width:100%;height:100%;object-fit:cover;display:block}
+  .tag{position:absolute;top:12px;left:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+  .tag.nc{left:auto;right:12px;background:var(--brand);border-color:var(--brand);color:#fff}
+  .card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .prow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price{font-family:Literata,serif;font-size:26px;font-weight:600;letter-spacing:-.02em}
+  .perm{font-size:14px;color:var(--muted);font-weight:500}
+  .addr{color:var(--muted);font-size:14.5px;line-height:1.45}
+  .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+  .meta b{color:var(--ink);font-weight:600}
+  .meta .upd{margin-left:auto;font-size:13px;opacity:.85}
+  .card .btn{margin-top:4px}
+  .empty{border:1px dashed var(--line);border-radius:12px;padding:46px;text-align:center;color:var(--muted)}
+  @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.sec{padding:60px 0}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.sec-head{flex-direction:column;align-items:flex-start}}
+</style>
+
+<section class="sec" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Будинки у продажу</h2>
+        <p>Кожен об'єкт перевірений юристом: право власності, борги, обтяження, узаконені прибудови.</p>
+      </div>
+    </div>
+    <div class="note">Демо-дані: об'єкти, ціни й контакти вигадані, фото — стокові з Unsplash. Заміни їх на свої перед запуском.</div>
+
+    <div class="bar" role="group" aria-label="Фільтри каталогу">
+      <button class="chip" type="button" data-type="" aria-pressed="true">Усі</button>
+      <button class="chip" type="button" data-type="Будинок" aria-pressed="false">Будинки</button>
+      <button class="chip" type="button" data-type="Котедж" aria-pressed="false">Котеджі</button>
+      <button class="chip" type="button" data-type="Таунхаус" aria-pressed="false">Таунхауси</button>
+      <select id="f-city" aria-label="Місто"><option value="">Усі міста</option></select>
+      <select id="f-rooms" aria-label="Кімнати"><option value="">Будь-скільки кімнат</option><option value="3">від 3 кімнат</option><option value="4">від 4 кімнат</option><option value="5">від 5 кімнат</option></select>
+      <select id="f-price" aria-label="Ціна до"><option value="">Будь-яка ціна</option><option value="120000">до $120 000</option><option value="150000">до $150 000</option><option value="200000">до $200 000</option><option value="250000">до $250 000</option><option value="400000">до $400 000</option></select>
+      <select id="f-sort" aria-label="Сортування"><option value="price-asc">Спочатку дешевші</option><option value="price-desc">Спочатку дорожчі</option><option value="area-desc">За площею</option></select>
+      <span class="sp" id="count"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+  .alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
+  .step{padding:26px 26px 26px 0;border-right:1px solid var(--line)}
+  .step:last-child{border-right:0}
+  .step:not(:first-child){padding-left:26px}
+  .step em{font-style:normal;font-family:Literata,serif;font-size:15px;color:var(--brand);font-weight:600}
+  .step h3{margin:10px 0 8px}
+  .step p{color:var(--muted);font-size:15.5px}
+  @media (max-width:900px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line);padding:22px 0}.step:not(:first-child){padding-left:0}.step:last-child{border-bottom:0}}
+</style>
+
+<section class="sec alt" id="how">
+  <div class="wrap">
+    <h2>Як проходить купівля</h2>
+    <p style="color:var(--muted);margin-top:10px;max-width:52ch">Чотири кроки від першого дзвінка до реєстрації права власності. Зазвичай займає три-чотири тижні.</p>
+    <div class="steps">
+      <div class="step"><em>Крок 1</em><h3>Підбір</h3><p>Ви кажете бюджет, район і що для вас критично. Ми надсилаємо 3–5 варіантів, які реально підходять, а не весь каталог.</p></div>
+      <div class="step"><em>Крок 2</em><h3>Показ</h3><p>Їдемо разом. Дивимось дах, фундамент, комунікації, сусідів і під'їзд узимку. Кажемо про мінуси вголос.</p></div>
+      <div class="step"><em>Крок 3</em><h3>Перевірка</h3><p>Юрист піднімає реєстри: власники, борги, арешти, самобуди. Якщо щось не так — ви дізнаєтесь до завдатку.</p></div>
+      <div class="step"><em>Крок 4</em><h3>Угода</h3><p>Нотаріус, розрахунок, передача ключів і реєстрація права власності. Супроводжуємо до останнього підпису.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+  .about li{padding-left:28px;position:relative;color:var(--muted)}
+  .about li b{color:var(--ink)}
+  .about li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:9px;border-left:2.4px solid var(--brand);border-bottom:2.4px solid var(--brand);transform:rotate(-45deg)}
+  @media (max-width:900px){.about{grid-template-columns:1fr;gap:34px}}
+</style>
+
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Про Sellhouse</h2>
+      <p style="color:var(--muted);margin-top:16px">Ми працюємо з приватними будинками у Львові та Львівському районі від 2019 року. Беремо в роботу тільки ті об'єкти, документи яких перевірили самі.</p>
+      <ul>
+        <li><b>Без прихованої комісії.</b> Вартість послуги називаємо на першій зустрічі й не змінюємо.</li>
+        <li><b>Говоримо про мінуси.</b> Вологий підвал чи проблемний сусід — ви дізнаєтесь про це від нас.</li>
+        <li><b>Рахуємо утримання.</b> Опалення, вода, податок на землю — щоб бюджет не здивував у січні.</li>
+        <li><b>Юрист у штаті.</b> Перевірка реєстрів входить у вартість, а не оплачується окремо.</li>
+      </ul>
+    </div>
+    <div id="about-art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .form{display:grid;gap:14px;margin-top:24px}
+  .form label{display:grid;gap:6px;font-size:14px;color:var(--muted);font-weight:500}
+  .form input,.form textarea,.form select{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;font-size:16px;width:100%}
+  .form textarea{min-height:104px;resize:vertical}
+  .form .err{color:#b4442c;font-size:13.5px;display:none}
+  .form .err.on{display:block}
+  .lines{margin-top:24px;border-top:1px solid var(--line)}
+  .line{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .line span{color:var(--muted)}
+  .line a{font-weight:600;text-decoration:none}
+  .out{display:none;margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--surface)}
+  .out.on{display:block}
+  .out pre{white-space:pre-wrap;word-break:break-word;font:400 14.5px/1.6 "Golos Text",sans-serif;margin:12px 0 14px;color:var(--muted)}
+  @media (max-width:900px){.contact{grid-template-columns:1fr;gap:36px}}
+</style>
+
+<section class="sec alt" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Залишити заявку</h2>
+      <p style="color:var(--muted);margin-top:14px;max-width:46ch">Напишіть, який будинок шукаєте. Передзвонимо того ж дня і надішлемо добірку.</p>
+      <form class="form" id="lead" novalidate>
+        <label>Ім'я<input name="name" required autocomplete="name" placeholder="Ілля"></label>
+        <label>Телефон<input name="phone" required autocomplete="tel" inputmode="tel" placeholder="+38 0__ ___ __ __"></label>
+        <label>Що шукаєте<textarea name="msg" placeholder="Будинок до $130 000 біля Львова, 4 кімнати, щоб школа поруч"></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <p class="err" id="err">Заповніть ім'я та телефон.</p>
+        <button class="btn" type="submit" id="send">Надіслати заявку</button>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:-2px">Надсилаючи заявку, ви погоджуєтесь на обробку ваших персональних даних — <a href="#" class="pp-open" style="color:inherit">як саме ми їх використовуємо</a>.</p>
+      </form>
+      <div class="out" id="out" role="status">
+        <b id="out-title">Заявка готова.</b>
+        <p id="out-note" style="color:var(--muted);font-size:14.5px;margin-top:6px"></p>
+        <pre id="out-text"></pre>
+        <button class="btn ghost" type="button" id="copy">Скопіювати текст</button>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:Literata,serif;font-size:21px">Прямий контакт</h3>
+      <div class="lines">
+        <div class="line"><span>Телефон</span><a href="tel:+380671234567">+38 067 123 45 67</a></div>
+        <div class="line"><span>Ел. пошта</span><a href="mailto:illia.romaniuk.ik.2025@lpnu.ua">illia.romaniuk.ik.2025@lpnu.ua</a></div>
+        <div class="line"><span>Офіс</span><span style="color:var(--ink)">Львів, вул. Городоцька 120</span></div>
+        <div class="line"><span>Графік</span><span style="color:var(--ink)">Пн–Сб, 9:00–19:00</span></div>
+      </div>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:18px">Заявки з форми йдуть на пошту через FormSubmit. Якщо сторінка відкрита там, де зовнішні запити заблоковані, форма замість надсилання покаже готовий текст заявки з кнопкою копіювання.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+  .ftr{padding:40px 0;font-size:14.5px;color:var(--muted)}
+  .ftr .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .ftr a{text-decoration:none}
+  .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,20,15,.55)}
+  .modal.on{display:flex}
+  .sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;max-width:760px;width:100%;max-height:90vh;overflow:auto}
+  .sheet .art{border-bottom:1px solid var(--line);background:var(--surface2);position:relative}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:3/2;scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gal img{min-width:100%;width:100%;flex:none;scroll-snap-align:center;object-fit:cover;height:100%}
+  .gnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 90%,transparent);cursor:pointer;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+  .gnav.p{left:12px} .gnav.n{right:12px}
+  .gcount{position:absolute;bottom:12px;right:12px;background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface2);aspect-ratio:3/2}
+  .sheet .in{padding:26px}
+  .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;margin:20px 0;border-top:1px solid var(--line)}
+  .specs div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .specs span{color:var(--muted)}
+  .specs b{font-weight:600}
+  .close{position:sticky;top:0;float:right;margin:10px 10px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:17px;line-height:1}
+  @media (max-width:560px){.specs{grid-template-columns:1fr}}
+</style>
+
+<footer class="ftr">
+  <div class="wrap">
+    <span>© 2026 Sellhouse — продаж приватних будинків · <a href="#" class="pp-open">Політика конфіденційності</a></span>
+    <span><a href="tel:+380671234567">+38 067 123 45 67</a> · <a href="mailto:illia.romaniuk.ik.2025@lpnu.ua">illia.romaniuk.ik.2025@lpnu.ua</a></span>
+  </div>
+</footer>
+
+<style>
+  .pp .sheet{max-width:680px}
+  .pp .in h3{font-size:17px;margin:24px 0 8px}
+  .pp .in h3:first-of-type{margin-top:18px}
+  .pp .in p,.pp .in li{color:var(--muted);font-size:15.5px}
+  .pp .in ul{margin:8px 0 0;padding-left:20px}
+  .pp .in li{margin-bottom:6px}
+  .pp .upd{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
+</style>
+<div class="modal pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="pp-title">
+  <div class="sheet">
+    <button class="close" id="pp-close" aria-label="Закрити">✕</button>
+    <div class="in">
+      <h2 id="pp-title" style="font-size:26px">Політика конфіденційності</h2>
+      <p style="margin-top:10px">Ця сторінка пояснює, які ваші дані ми отримуємо через сайт, навіщо вони нам і що ви можете з ними зробити. Обробка здійснюється відповідно до Закону України «Про захист персональних даних» № 2297-VI.</p>
+
+      <h3>Хто обробляє дані</h3>
+      <p>Sellhouse, Львів, вул. Городоцька 120. Питання щодо ваших даних: <a href="mailto:illia.romaniuk.ik.2025@lpnu.ua" style="color:inherit">illia.romaniuk.ik.2025@lpnu.ua</a>, +38 067 123 45 67.</p>
+
+      <h3>Які дані ми збираємо</h3>
+      <ul>
+        <li>Ім'я та номер телефону, які ви самі вводите у форму заявки.</li>
+        <li>Текст запиту — якщо ви його написали.</li>
+        <li>Технічні дані, які фіксує хостинг під час відвідування: IP-адреса, тип браузера, час звернення.</li>
+      </ul>
+      <p style="margin-top:10px">Сайт не використовує файли cookie, не має систем аналітики та рекламних трекерів. Ми не збираємо дані про вас з інших джерел і не формуємо профілів.</p>
+
+      <h3>Навіщо</h3>
+      <p>Єдина мета — зв'язатися з вами щодо заявки: передзвонити, надіслати добірку будинків, домовитися про показ. Для розсилок, реклами чи будь-чого іншого ці дані не використовуються.</p>
+
+      <h3>На якій підставі</h3>
+      <p>На підставі вашої згоди, яку ви даєте, коли надсилаєте форму. Згоду можна відкликати будь-коли — достатньо повідомити нас, і ми видалимо дані.</p>
+
+      <h3>Кому передаються</h3>
+      <ul>
+        <li><b>FormSubmit</b> — сервіс, який доставляє заявку з форми на нашу пошту.</li>
+        <li><b>Хостинг-провайдер</b> — зберігає технічні журнали відвідувань.</li>
+      </ul>
+      <p style="margin-top:10px">Ми не продаємо й не передаємо ваші дані третім особам у жодних інших випадках, окрім обов'язкових вимог закону.</p>
+
+      <h3>Скільки зберігаємо</h3>
+      <p>Заявки зберігаються в пошті до завершення співпраці, але не довше року з моменту останнього звернення. Після цього видаляються.</p>
+
+      <h3>Ваші права</h3>
+      <ul>
+        <li>Дізнатися, які саме ваші дані ми зберігаємо.</li>
+        <li>Вимагати виправити неточні дані.</li>
+        <li>Вимагати видалити дані та відкликати згоду.</li>
+        <li>Поскаржитися Уповноваженому Верховної Ради України з прав людини.</li>
+      </ul>
+      <p style="margin-top:10px">Щоб скористатися будь-яким із цих прав, напишіть нам на пошту. Відповідаємо протягом 30 днів.</p>
+
+      <p class="upd">Оновлено 3 грудня 2026 року. Назву компанії, адресу й контакти в цьому тексті потрібно замінити на справжні перед запуском сайту.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet">
+    <button class="close" id="m-close" aria-label="Закрити">✕</button>
+    <div class="art" id="m-art"></div>
+    <div class="in">
+      <div id="m-price" style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"></div>
+      <h3 id="m-title" style="font-size:22px;margin:8px 0 4px"></h3>
+      <div class="addr" id="m-addr"></div>
+      <div class="specs" id="m-specs"></div>
+      <p id="m-desc" style="color:var(--muted)"></p>
+      <a class="btn" href="#contact" id="m-cta" style="margin-top:20px">Записатись на показ</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var HOUSES = [
+    {id:1, type:"Таунхаус", city:"Рудно",        region:"Львівський р-н", street:"вул. Тараса Шевченка", km:"",                 price:99000,  area:97,  land:1.6, rooms:3, floors:2, year:2021, state:"Без ремонту", heat:"Газовий котел",        nc:true,  upd:"1 груд.", ph:[14,23,21], desc:"Крайня секція — вікна з трьох боків. Стяжка, штукатурка й розводка готові, лишається чистове оздоблення. Місце для двох авто на власній ділянці. До центру Львова 25 хвилин маршруткою."},
+    {id:2, type:"Будинок",  city:"Зимна Вода",   region:"Львівський р-н", street:"вул. Польова",         km:"",                 price:115000, area:108, land:3,   rooms:3, floors:2, year:2020, state:"Без ремонту", heat:"Газовий котел",        nc:true,  upd:"28 лист.", ph:[12,17,5], desc:"Проходить по програмі єОселя. Фасад утеплений, вікна й дах зроблені, всередині — підготовка під ремонт. Асфальт до воріт, школа і садок у селі."},
+    {id:3, type:"Котедж",   city:"Брюховичі",    region:"Львівський р-н", street:"вул. Селищна",         km:"",                 price:134000, area:134, land:2.5, rooms:4, floors:2, year:2022, state:"Без ремонту", heat:"Тепла підлога",        nc:true,  upd:"2 груд.", ph:[20,11,19], desc:"Дуплекс у сосновому масиві. Комунікації заведені в будинок, тепла підлога на першому поверсі. Повітря і тиша, при цьому 15 хвилин до Львова."},
+    {id:4, type:"Будинок",  city:"Сокільники",   region:"Львівський р-н", street:"вул. Успенська",       km:"",                 price:180000, area:140, land:3,   rooms:4, floors:2, year:2019, state:"З ремонтом",  heat:"Газ + тепла підлога",  nc:true,  upd:"30 лист.", ph:[3,18,13], desc:"Повністю готовий до заїзду: ремонт, меблі на кухні, вбудована техніка. Свердловина і септик свої. Сокільники — один з найзручніших виїздів на Стрийську трасу."},
+    {id:5, type:"Котедж",   city:"Зубра",        region:"Львівський р-н", street:"вул. Василя Стуса",    km:"",                 price:202000, area:196, land:2.3, rooms:5, floors:3, year:2023, state:"Без ремонту", heat:"Газовий котел",        nc:false, upd:"25 лист.", ph:[10,22,7], desc:"Три поверхи з терасою майже по всьому периметру другого і ще однією на 90 м² нагорі. Сантехніка розведена, є готовий дизайн-проєкт. До Сихова дві хвилини."},
+    {id:6, type:"Будинок",  city:"Конопниця",    region:"Львівський р-н", street:"вул. Яблунева",        km:"",                 price:228000, area:118, land:6,   rooms:4, floors:2, year:2021, state:"З ремонтом",  heat:"Газ + камін",          nc:true,  upd:"3 груд.", ph:[25,27,30], desc:"Будинок з дизайнерським ремонтом і каміном, що розводить тепло по кімнатах. Сонячні панелі з гібридним інвертором — світло є завжди. Літня кухня й альтанка з мангалом."},
+    {id:7, type:"Будинок",  city:"Львів",        region:"Голоско",        street:"вул. Лугова",          km:"",                 price:198000, area:158, land:4,   rooms:5, floors:2, year:2018, state:"З ремонтом",  heat:"Газовий котел",        nc:false, upd:"27 лист.", ph:[8,26,28], desc:"У межах міста, з міською пропискою і центральними комунікаціями. П'ять кімнат — вистачить на сім'ю з трьома дітьми або кабінет удома. Гараж на дві машини."},
+    {id:8, type:"Котедж",   city:"Рясне-Руське", region:"Львівський р-н", street:"вул. Івана Мазепи",    km:"КМ Соснова Брама", price:265000, area:200, land:7.7, rooms:5, floors:2, year:2024, state:"Без ремонту", heat:"Тепловий насос",       nc:true,  upd:"1 груд.", ph:[9,15,2], desc:"Закрите містечко на десять будинків: огорожа, автоматичні ворота, бруківка й полив на ділянці. Панорамні вікна, тераси на обох поверхах, сосновий ліс за парканом."},
+    {id:9, type:"Котедж",   city:"Винники",      region:"Львів",          street:"вул. Галицька",        km:"",                 price:352000, area:240, land:12,  rooms:6, floors:2, year:2023, state:"З ремонтом",  heat:"Тепловий насос",       nc:false, upd:"29 лист.", ph:[6,1,29], desc:"Найбільший об'єкт у каталозі. Тепловий насос замість газу — опалення близько 2 500 грн на місяць узимку. Два санвузли, гардеробна, гараж у будинку, дванадцять соток під сад."}
+  ];
+
+  // --- фото об'єктів: лежать поруч із сторінкою у теці img/ ---
+  function pic(n){ return "img/sellhouse-" + String(n).padStart(2,"0") + ".jpg"; }
+  function cover(h,alt){ return '<img class="ph" loading="lazy" decoding="async" src="' + pic(h.ph[0]) + '" alt="' + alt + '">'; }
+  var gal = "";
+
+  // --- галерея в картці об'єкта: нативний горизонтальний скрол зі snap ---
+  function bindGallery(total){
+    var box = document.getElementById("gal"), label = document.querySelector(".gcount");
+    var go = function(d){ box.scrollBy({left: d * box.clientWidth, behavior: "smooth"}); };
+    document.getElementById("g-prev").addEventListener("click", function(){ go(-1); });
+    document.getElementById("g-next").addEventListener("click", function(){ go(1); });
+    box.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight"){ e.preventDefault(); go(1); }
+      if(e.key === "ArrowLeft"){ e.preventDefault(); go(-1); }
+    });
+    box.addEventListener("scroll", function(){
+      var i = Math.round(box.scrollLeft / box.clientWidth) + 1;
+      label.textContent = Math.min(Math.max(i,1), total) + " / " + total;
+    }, {passive:true});
+  }
+
+  var money = function(n){ return "$" + n.toLocaleString("uk-UA").replace(/ /g," "); };
+  var perM  = function(h){ return Math.round(h.price / h.area).toLocaleString("uk-UA").replace(/ /g," ") + " $/м²"; };
+
+  // --- наповнюємо селекти містами ---
+  var cities = HOUSES.map(function(h){return h.city;}).filter(function(v,i,a){return a.indexOf(v)===i;}).sort();
+  ["q-city","f-city"].forEach(function(id){
+    var el = document.getElementById(id);
+    cities.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; el.appendChild(o); });
+  });
+
+  // --- ілюстрації в герої та «про нас» ---
+  document.getElementById("hero-art").innerHTML =
+    '<div class="shot"><img class="ph" src="' + pic(16) + '" alt="Приватний будинок із доглянутим подвір\'ям"></div>';
+  document.getElementById("about-art").innerHTML =
+    '<div class="shot"><img class="ph" loading="lazy" src="' + pic(24) + '" alt="Приватна забудова з висоти"></div>';
+
+  // --- стан фільтрів ---
+  var state = {type:"", city:"", rooms:"", price:"", sort:"price-asc"};
+  var grid = document.getElementById("grid"), count = document.getElementById("count");
+
+  function apply(){
+    var list = HOUSES.filter(function(h){
+      if(state.type && h.type !== state.type) return false;
+      if(state.city && h.city !== state.city) return false;
+      if(state.rooms && h.rooms < +state.rooms) return false;
+      if(state.price && h.price > +state.price) return false;
+      return true;
+    });
+    list.sort(function(a,b){
+      if(state.sort === "price-desc") return b.price - a.price;
+      if(state.sort === "area-desc")  return b.area - a.area;
+      return a.price - b.price;
+    });
+    render(list);
+  }
+
+  function render(list){
+    count.textContent = list.length ? "Знайдено: " + list.length : "";
+    if(!list.length){
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">За цими умовами нічого немає. Спробуйте підняти бюджет або прибрати фільтр міста.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(h){
+      return '<article class="card">'
+        + '<div class="art">' + cover(h, h.type + ' у ' + h.city)
+          + '<span class="tag">' + h.state + '</span>'
+          + (h.nc ? '<span class="tag nc">без комісії</span>' : '')
+        + '</div>'
+        + '<div class="body">'
+          + '<div class="prow"><span class="price">' + money(h.price) + '</span><span class="perm">' + perM(h) + '</span></div>'
+          + '<h3>' + h.type + ', ' + h.area + ' м²</h3>'
+          + '<div class="addr">' + h.street + (h.km ? ' · ' + h.km : '') + '<br>' + h.city + ', ' + h.region + '</div>'
+          + '<div class="meta"><span><b>' + h.rooms + 'к</b></span><span><b>' + h.land + '</b> сот</span><span><b>' + h.floors + '</b> поверх' + (h.floors>1?'и':'') + '</span><span class="upd">оновлено ' + h.upd + '</span></div>'
+          + '<button class="btn ghost" type="button" data-id="' + h.id + '">Детальніше</button>'
+        + '</div></article>';
+    }).join("");
+  }
+
+  // --- модалка з деталями ---
+  var modal = document.getElementById("modal"), lastFocus = null;
+  function open(id){
+    var h = HOUSES.filter(function(x){return x.id===id;})[0]; if(!h) return;
+    lastFocus = document.activeElement;
+    gal = h.ph.map(function(n,i){ return '<img class="ph" src="' + pic(n) + '" alt="' + h.type + ' у ' + h.city + ', фото ' + (i+1) + '">'; }).join("");
+    document.getElementById("m-art").innerHTML =
+      '<div class="gal" id="gal" tabindex="0" aria-label="Фотографії об\'єкта">' + gal + '</div>'
+      + '<button class="gnav p" type="button" id="g-prev" aria-label="Попереднє фото">‹</button>'
+      + '<button class="gnav n" type="button" id="g-next" aria-label="Наступне фото">›</button>'
+      + '<span class="gcount">1 / ' + h.ph.length + '</span>';
+    bindGallery(h.ph.length);
+    document.getElementById("m-price").innerHTML = '<span class="price">' + money(h.price) + '</span> <span class="perm">' + perM(h) + '</span>' + (h.nc ? ' <span class="tag nc" style="position:static;display:inline-block">без комісії</span>' : '');
+    document.getElementById("m-title").textContent = h.type + ", " + h.area + " м²";
+    document.getElementById("m-addr").textContent = h.street + (h.km ? ", " + h.km : "") + ", " + h.city + ", " + h.region;
+    document.getElementById("m-desc").textContent = h.desc;
+    document.getElementById("m-specs").innerHTML = [
+      ["Площа будинку", h.area + " м²"], ["Ціна за м²", perM(h)],
+      ["Ділянка", h.land + " соток"], ["Кімнат", h.rooms + "к"],
+      ["Поверхів", h.floors], ["Рік побудови", h.year],
+      ["Стан", h.state], ["Опалення", h.heat],
+      ["Тип", h.type], ["Оновлено", h.upd]
+    ].map(function(r){ return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'; }).join("");
+    modal.classList.add("on");
+    document.body.style.overflow = "hidden";
+    document.getElementById("m-close").focus();
+  }
+  function close(){
+    modal.classList.remove("on");
+    document.body.style.overflow = "";
+    if(lastFocus) lastFocus.focus();
+  }
+  document.getElementById("m-close").addEventListener("click", close);
+  document.getElementById("m-cta").addEventListener("click", close);
+  modal.addEventListener("click", function(e){ if(e.target === modal) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && modal.classList.contains("on")) close(); });
+
+  grid.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-id]"); if(b) open(+b.dataset.id);
+  });
+
+  // --- політика конфіденційності ---
+  var pp = document.getElementById("pp"), ppBack = null;
+  function ppOpen(e){
+    if(e) e.preventDefault();
+    ppBack = document.activeElement;
+    pp.classList.add("on");
+    document.body.style.overflow = "hidden";
+    document.getElementById("pp-close").focus();
+  }
+  function ppClose(){
+    pp.classList.remove("on");
+    if(!modal.classList.contains("on")) document.body.style.overflow = "";
+    if(ppBack) ppBack.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".pp-open"), function(a){
+    a.addEventListener("click", ppOpen);
+  });
+  document.getElementById("pp-close").addEventListener("click", ppClose);
+  pp.addEventListener("click", function(e){ if(e.target === pp) ppClose(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && pp.classList.contains("on")) ppClose();
+  });
+
+  // --- керування фільтрами ---
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      chips.forEach(function(x){ x.setAttribute("aria-pressed", String(x === c)); });
+      state.type = c.dataset.type; apply();
+    });
+  });
+  document.getElementById("f-city").addEventListener("change", function(){ state.city = this.value; apply(); });
+  document.getElementById("f-rooms").addEventListener("change", function(){ state.rooms = this.value; apply(); });
+  document.getElementById("f-price").addEventListener("change", function(){ state.price = this.value; apply(); });
+  document.getElementById("f-sort").addEventListener("change", function(){ state.sort = this.value; apply(); });
+
+  // --- швидкий пошук у герої ---
+  document.getElementById("quick").addEventListener("submit", function(e){
+    e.preventDefault();
+    state.city = document.getElementById("q-city").value;
+    state.price = document.getElementById("q-price").value;
+    document.getElementById("f-city").value = state.city;
+    document.getElementById("f-price").value = state.price;
+    apply();
+    document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+  });
+
+  // =====================================================================
+  //  ФОРМА ЗАЯВКИ
+  //  Встав сюди пошту, на яку мають приходити заявки, і збережи файл.
+  //  Перша заявка прийде з листом-підтвердженням від FormSubmit —
+  //  натисни в ньому кнопку, і далі листи йтимуть автоматично.
+  //  Порожнє значення = форма лише готує текст для копіювання.
+  // =====================================================================
+  var FORM_TO = "illia.romaniuk.ik.2025@lpnu.ua";
+
+  var form = document.getElementById("lead"), out = document.getElementById("out"),
+      outText = document.getElementById("out-text"), err = document.getElementById("err"),
+      outTitle = document.getElementById("out-title"), outNote = document.getElementById("out-note"),
+      sendBtn = document.getElementById("send"), copyBtn = document.getElementById("copy");
+
+  function fallback(title, note, text){
+    outTitle.textContent = title;
+    outNote.textContent = note;
+    outText.textContent = text;
+    outText.style.display = "";
+    copyBtn.style.display = "";
+    out.classList.add("on");
+    out.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = new FormData(form),
+        name = (f.get("name")||"").trim(),
+        phone = (f.get("phone")||"").trim(),
+        msg = (f.get("msg")||"").trim();
+
+    if(f.get("_honey")) return;                     // пастка для ботів
+    if(!name || !phone){ err.classList.add("on"); return; }
+    err.classList.remove("on");
+
+    var text = "Заявка з сайту Sellhouse\nІм'я: " + name + "\nТелефон: " + phone + (msg ? "\nЗапит: " + msg : "");
+
+    if(!FORM_TO){
+      fallback("Заявка готова.", "Пошту для заявок ще не вказано у файлі — скопіюй текст і надішли вручну.", text);
+      return;
+    }
+
+    sendBtn.disabled = true;
+    var label = sendBtn.textContent;
+    sendBtn.textContent = "Надсилаю…";
+
+    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FORM_TO), {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        _subject: "Заявка з сайту Sellhouse",
+        _captcha: "false",
+        _template: "table",
+        "Ім'я": name, "Телефон": phone, "Запит": msg || "—"
+      })
+    }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(){
+      outTitle.textContent = "Заявку надіслано.";
+      outNote.textContent = "Передзвонимо сьогодні до 19:00.";
+      outText.style.display = "none";
+      copyBtn.style.display = "none";
+      out.classList.add("on");
+      form.reset();
+      out.scrollIntoView({behavior:"smooth", block:"nearest"});
+    })["catch"](function(){
+      fallback("Надіслати не вдалося.",
+        "Сторінка відкрита там, де зовнішні запити заблоковані, або сервіс не відповів. Скопіюй текст і надішли на пошту або в Viber.",
+        text);
+    })["finally"](function(){
+      sendBtn.disabled = false;
+      sendBtn.textContent = label;
+    });
+  });
+  document.getElementById("copy").addEventListener("click", function(){
+    var btn = this;
+    try{
+      navigator.clipboard.writeText(outText.textContent).then(function(){
+        btn.textContent = "Скопійовано"; setTimeout(function(){ btn.textContent = "Скопіювати текст"; }, 2000);
+      }, function(){ btn.textContent = "Скопіюйте вручну"; });
+    }catch(e){ btn.textContent = "Скопіюйте вручну"; }
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="5c882fe9-01c3-4743-a82e-93120f176bc6" data-app-host="app.netlify.com" data-account-tier="free"></script>
